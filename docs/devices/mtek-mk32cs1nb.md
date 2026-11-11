@@ -4,10 +4,10 @@ Android 7.0 (SDK 24), firmware `20171230_042214`, 1 GB of RAM and 8 GB of flash,
 `com.cvte.tv.launcher`. The board is CVTE's `TP.MT5510I.PB801` on a MediaTek MT5863.
 
 This is one session on one set: the launcher ran there from a local build, and no debloat list was
-kept. The repo's launcher stays at Android 8.0 - `minSdk 26` in `launcher/app/build.gradle` - so an
-Android 7 set answers `INSTALL_FAILED_OLDER_SDK`, and `PROMPT.md` says to offer the debloat half and
-say the launcher cannot be installed. What follows is the fork the owner built instead, kept here
-because it is the part another owner of this board would have to redo.
+kept. The fork lowers the launcher to `minSdk 25` in `launcher/app/build.gradle`; an unmodified
+upstream build stops at `minSdk 26`, so an Android 7 set answers `INSTALL_FAILED_OLDER_SDK`, and
+`PROMPT.md` says to offer the debloat half and say the launcher cannot be installed. What follows is
+the fork, kept here because it is the part another owner of this board would have to redo.
 
 ## ADB, with no Developer options
 
@@ -41,14 +41,15 @@ the launcher reads `java.time` in `MainActivity.java`, `Sun.java`, `Festival.jav
 
 - core library desugaring - `coreLibraryDesugaringEnabled true` in `compileOptions` and a
   `coreLibraryDesugaring` dependency on `com.android.tools:desugar_jdk_libs`;
-- the four API-26+ calls `lintRelease` reports, each replaced:
+- the three API-26+ calls `lintRelease` reports, each replaced:
 
 | in | call | replaced with |
 |---|---|---|
 | `MainActivity.java` | `PackageManager.getChangedPackages` | compare the installed package count |
 | `UiFont.java` | `Resources.getFont` | `ResourcesCompat.getFont` |
-| `WallpaperCaptions.java` | `Files.readAllLines(file.toPath())` | a plain `BufferedReader` |
 | `WallpaperPlayer.java` | `Bitmap.Config.HARDWARE` | the same bitmap without it, `HARDWARE` being Android 8 and up |
+
+`WallpaperCaptions.java` already reads with a plain `BufferedReader` in this fork, so it is not in the table.
 
 `lintRelease` then reports no NewApi errors on the fork. Home, the dock, the tile menu, the app
 library, and the Settings and network buttons work, a reboot comes back to the launcher, and it takes
