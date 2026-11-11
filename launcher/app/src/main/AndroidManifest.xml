@@ -65,6 +65,14 @@
         <package android:name="com.xiaomi.mitv.settings" />
         <package android:name="com.tcl.settings" />
         <package android:name="com.amazon.tv.launcher" />
+        <!-- Vendor settings screens named by settings_fallback_components: Android 11 package
+             visibility hides a package that is not listed here, so the fallback would never match. -->
+        <package android:name="com.android.tv.settings" />
+        <package android:name="com.haier.tv.menusetting" />
+        <package android:name="com.konka.tvsettings" />
+        <package android:name="com.konka.systemsetting" />
+        <package android:name="com.pptv.setting" />
+        <package android:name="com.android.settings" />
         <!-- Coocaa OS sources for the Inputs menu (coocaa_sources); see CoocaaSources. -->
         <provider android:authorities="com.skyworth.tv.provider" />
         <provider android:authorities="com.skyworth.tv.sdk.provider" />
