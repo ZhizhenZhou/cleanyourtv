@@ -13,8 +13,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 25   // personal fork: the Dangbei DBH2 test box runs Android 7.1.2 (SDK 25)
         targetSdk 34
-        versionCode 12
-        versionName '3.3'
+        versionCode 15
+        versionName '3.6'
     }
 
     buildTypes {
