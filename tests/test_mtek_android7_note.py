@@ -9,7 +9,7 @@ reader who follows a stale list of API-26+ calls gets a build that crashes the w
 So the claims are read out of their sources rather than copied in here:
 
   * the repo's `minSdk` out of launcher/app/build.gradle, so a note that stops naming it fails;
-  * the four API-26+ calls out of the launcher's own Java, each with the file that makes it, so a call
+  * the three API-26+ calls out of the launcher's own Java, each with the file that makes it, so a call
     that moves or goes away is reported instead of silently dropped from the note;
   * the `java.time` files whose use is what the desugaring covers;
   * the extra name the launcher's `input_sources` route sends, out of MainActivity.openInput, because
@@ -40,7 +40,6 @@ PROMPT = ROOT / "PROMPT.md"
 API_CALLS = {
     "MainActivity.java": ("getChangedPackages", "getChangedPackages", "installed package count"),
     "UiFont.java": ("getFont(", "Resources.getFont", "ResourcesCompat.getFont"),
-    "WallpaperCaptions.java": ("toPath()", "toPath()", "BufferedReader"),
     "WallpaperPlayer.java": ("Config.HARDWARE", "Config.HARDWARE", "Android 8"),
 }
 

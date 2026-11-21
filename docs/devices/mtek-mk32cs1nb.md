@@ -41,14 +41,15 @@ the launcher reads `java.time` in `MainActivity.java`, `Sun.java`, `Festival.jav
 
 - core library desugaring - `coreLibraryDesugaringEnabled true` in `compileOptions` and a
   `coreLibraryDesugaring` dependency on `com.android.tools:desugar_jdk_libs`;
-- the four API-26+ calls `lintRelease` reports, each replaced:
+- the three API-26+ calls `lintRelease` reports, each replaced:
 
 | in | call | replaced with |
 |---|---|---|
 | `MainActivity.java` | `PackageManager.getChangedPackages` | compare the installed package count |
 | `UiFont.java` | `Resources.getFont` | `ResourcesCompat.getFont` |
-| `WallpaperCaptions.java` | `Files.readAllLines(file.toPath())` | a plain `BufferedReader` |
 | `WallpaperPlayer.java` | `Bitmap.Config.HARDWARE` | the same bitmap without it, `HARDWARE` being Android 8 and up |
+
+`WallpaperCaptions.java` already reads with a plain `BufferedReader` in this fork, so it is not in the table.
 
 `lintRelease` then reports no NewApi errors on the fork. Home, the dock, the tile menu, the app
 library, and the Settings and network buttons work, a reboot comes back to the launcher, and it takes

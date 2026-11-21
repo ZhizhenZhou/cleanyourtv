@@ -41,8 +41,7 @@ final class WallpaperCaptions {
     static Map<String, String> read(File folder) {
         File file = folder == null ? null : new File(folder, FILE_NAME);
         if (file == null || !file.isFile() || file.length() > 256 * 1024) return Collections.emptyMap();
-        // Upstream used Files.readAllLines(file.toPath()) (API 26): read the same file line by line so
-        // Android 7 shows captions too.
+        // Files.readAllLines is API 26: read the same file line by line so Android 7 shows captions too.
         List<String> lines = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
