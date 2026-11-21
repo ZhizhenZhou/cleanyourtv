@@ -65,6 +65,14 @@
         <package android:name="com.xiaomi.mitv.settings" />
         <package android:name="com.tcl.settings" />
         <package android:name="com.amazon.tv.launcher" />
+        <!-- Vendor settings entries in settings_fallback_components, visible on Android 11+ so
+             SystemSettings can resolve their activities instead of silently skipping them. -->
+        <package android:name="com.android.settings" />
+        <package android:name="com.android.tv.settings" />
+        <package android:name="com.haier.tv.menusetting" />
+        <package android:name="com.konka.tvsettings" />
+        <package android:name="com.konka.systemsetting" />
+        <package android:name="com.pptv.setting" />
         <!-- Coocaa OS sources for the Inputs menu (coocaa_sources); see CoocaaSources. -->
         <provider android:authorities="com.skyworth.tv.provider" />
         <provider android:authorities="com.skyworth.tv.sdk.provider" />

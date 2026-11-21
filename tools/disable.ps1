@@ -184,7 +184,7 @@ if (-not $forceHome -and $pkgs.Count -gt 0) {
     # Neither query named Home, so the guard could only go by the apps that answer Home. Say so (disable.sh, #795).
     if (-not $homePkg -and $pkgs.Count -gt 0) {
         $why = if ($homeChooser) { 'Home has no default on this TV (resolve-activity answered "android", the chooser), so the Home guard went by the apps that answer Home instead.' } else { 'Could not tell which app owns Home on this TV, so the Home guard went by the apps that answer Home instead: neither "cmd package resolve-activity" (added in Android 7) nor "dumpsys activity" named one.' }
-        Write-Warning "$why Check by hand that the list does not hold your launcher before running it: the replacement launcher needs Android 8.0 (minSdk 26), so on an older set the stock launcher is the only Home there is, and a set with no recovery has no way back (#795)."
+        Write-Warning "$why Check by hand that the list does not hold your launcher before running it: the replacement launcher needs Android 7.1 (minSdk 25), so on an older set the stock launcher is the only Home there is, and a set with no recovery has no way back (#795)."
     }
 }
 # Same as disable.sh (#321): a package that asks for android.permission.TV_INPUT_HARDWARE is the software

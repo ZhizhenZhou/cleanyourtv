@@ -274,7 +274,7 @@ debloat list. What the audit cannot do is prove intent: [docs/privacy.md](docs/p
 ## The launcher
 
 A small native home screen for Android TV: **about 572 KB**, plain Java, built for TVs with 1 GB of RAM.
-No blur, no video, no network permission, no background services. The **TV** needs Android 8.0 (API 26)
+No blur, no video, no network permission, no background services. The **TV** needs Android 7.1 (API 25)
 or newer, the `minSdk` in [`launcher/app/build.gradle`](launcher/app/build.gradle); what is left on an older
 set is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 

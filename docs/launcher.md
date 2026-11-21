@@ -10,7 +10,7 @@ screenshots are in [`docs/switches.md`](switches.md).
 
 ## Which TVs
 
-The **TV** needs Android 8.0 (API 26) or newer: `minSdk` is a compile-time floor in
+The **TV** needs Android 7.1 (API 25) or newer: `minSdk` is a compile-time floor in
 [`launcher/app/build.gradle`](../launcher/app/build.gradle), and the install script asks the TV for
 `ro.build.version.sdk` before it builds, so an older set is told both numbers instead of failing at
 `pm install` (see [Troubleshooting](TROUBLESHOOTING.md) for what is left on such a set).
