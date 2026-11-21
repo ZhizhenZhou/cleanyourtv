@@ -41,7 +41,7 @@
         <item>com.fongmi.android.tv</item>
         <item>com.github.tvbox.osc.jun</item>
         <item>com.newtv.cboxtv</item>
-        <item>com.xiaodianshi.tv.yst</item>
+        <item>com.walkman.tv</item>
     </string-array>
     <!-- The dock band's opacity in percent (30-100): below 100 the wallpaper shows through. A theme can set
          "dock_opacity", and Launcher settings overrides both. -->
