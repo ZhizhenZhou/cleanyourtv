@@ -3,6 +3,7 @@ package com.gathin.tvhome;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.net.Uri;
@@ -10,7 +11,7 @@ import android.provider.Settings;
 
 /**
  * The standard settings intent, or, when nothing usable answers it, the first vendor settings entry from
- * settings_fallback_components that is actually installed, else the AOSP TV settings app's main screen.
+ * settings_fallback_components whose activity is installed, else the AOSP TV settings app's main screen.
  *
  * <p>China-market firmware keeps pages the AOSP settings has no row for (Xiaomi's Account &amp; Security, where
  * the ADB switch lives) in the vendor's own settings app, and several sets answer the standard action with a
@@ -44,7 +45,7 @@ final class SystemSettings {
     private static final ComponentName AOSP_TV_SETTINGS =
             new ComponentName("com.android.tv.settings", "com.android.tv.settings.MainSettings");
 
-    /** The first vendor settings entry from settings_fallback_components that is installed, or null
+    /** The first vendor settings entry from settings_fallback_components whose activity is installed, or null
      *  when none is. China-market firmware keeps pages the AOSP TV settings has no row for -
      *  Xiaomi's Account & Security, where the ADB switch lives - in the vendor's own settings app;
      *  MainActivity's Settings menu offers it as "Native settings" while one is installed. */
@@ -54,12 +55,14 @@ final class SystemSettings {
             ComponentName component = ComponentName.unflattenFromString(value);
             if (component == null) continue;
             // A vendor entry can live in a package every TV has (Hisense's page is inside com.android.tv.settings),
-            // so the component itself has to exist, not just its package.
+            // and two TCL entries share com.tcl.settings, so the component itself has to exist, not just its package.
+            ActivityInfo info;
             try {
-                pm.getActivityInfo(component, 0);
+                info = pm.getActivityInfo(component, 0);
             } catch (PackageManager.NameNotFoundException e) {
                 continue;
             }
+            if (!info.exported) continue;
             return new Intent().setComponent(component);
         }
         return null;

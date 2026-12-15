@@ -14,8 +14,10 @@ android {
         // Personal fork: the Dangbei DBH2 test box runs Android 7.1.2 (SDK 25).
         minSdk 25
         targetSdk 34
-        versionCode 15
-        versionName '3.6'
+        versionCode 16
+        versionName '3.7'
+        // BOOT_LISTING=1 (build-and-install): builds BootListing enabled, for Hisense's Launch Management (#3304).
+        manifestPlaceholders = [bootListing: providers.gradleProperty('bootListing').getOrElse('false')]
     }
 
     buildTypes {
